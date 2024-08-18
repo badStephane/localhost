@@ -1,0 +1,32 @@
+servers:
+  - name: "default"
+    address: "localhost"
+    ports:
+      - 8080
+      - 8081
+    default_response: "default_home.html"
+    errors: "public/errors"
+    redirect_to: "/"
+    routes:
+      - route: "/"
+        methods:
+          - GET
+          - POST
+        file_response: "home.html"
+        directory: "template"
+  - name: "server1"
+    address: "127.0.0.1"
+    ports:
+      - 7298
+      - 8082
+    default_response: "default_home.html"
+    errors: "public/errors"
+    redirect_to: "/"
+    routes:
+      - route: "/kassa"
+        methods:
+          - GET
+        file_response: "template"
+        directory: "template"
+
+  
